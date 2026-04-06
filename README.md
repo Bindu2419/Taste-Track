@@ -50,5 +50,6 @@ To view the admin dashboard:
 - Deploy the project online
 - Improve UI/UX design
 
-## 👩‍💻 Author
+## 👩‍💻 Authors
 CHINTA HIMA BINDU
+V ANUVARSHINI
