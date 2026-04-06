@@ -51,5 +51,5 @@ To view the admin dashboard:
 - Improve UI/UX design
 
 ## 👩‍💻 Authors
-CHINTA HIMA BINDU
+CHINTA HIMA BINDU,
 V ANUVARSHINI
