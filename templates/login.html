@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.box {
+    background: #ffffff;
+    padding: 35px;
+    width: 320px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Heading */
+h2 {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+/* Focus effect */
+input:focus {
+    border-color: #a6c1ee;
+    box-shadow: 0 0 5px rgba(166,193,238,0.5);
+}
+
+/* Button */
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb6b9, #a6c1ee);
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+}
+
+/* Link */
+p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+a {
+    color: #a06cd5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>🌸 Login</h2>
+
+<input id="username" placeholder="Username"><br>
+<input id="password" type="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+<p>Don't have an account? <a href="/signup">Signup</a></p>
+</div>
+
+<script>
+function login(){
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    if(username === "" || password === ""){
+        alert("Please enter username and password");
+        return;
+    }
+
+    fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(res => res.json())
+    .then(res => {
+
+        console.log("Response:", res);
+
+        if(res.role === "admin"){
+            window.location.href = "/admin";
+        }
+        else if(res.role === "student"){
+            window.location.href = "/index";
+        }
+        else{
+            alert(res.error || "Invalid login");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Backend not connected");
+    });
+}
+</script>
+
+</body>
+</html>

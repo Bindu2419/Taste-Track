@@ -1,0 +1,154 @@
+UserID,Day,Meal,Dish,Rating,Comment
+S1,Monday,Breakfast,Idli,4,Good
+S2,Monday,Breakfast,Sambar,3,Average
+S3,Monday,Lunch,Dal Tadka,5,Excellent
+S4,Monday,Lunch,Kofta,2,Oily
+S5,Monday,Snacks,Vada Pav,4,Tasty
+S6,Monday,Dinner,Aloo Soya,3,Okay
+S7,Tuesday,Breakfast,Poha,5,Very good
+S8,Tuesday,Breakfast,Upma,2,Bland
+S9,Tuesday,Lunch,Chole,4,Good
+S10,Tuesday,Lunch,Dal,3,Normal
+S11,Tuesday,Snacks,Samosa,5,Crispy
+S12,Tuesday,Dinner,Aloo Matar,2,Spicy
+S13,Wednesday,Breakfast,Dosa,5,Excellent
+S14,Wednesday,Lunch,Rajma,4,Tasty
+S15,Wednesday,Dinner,Paneer Curry,5,Super
+S16,Thursday,Breakfast,Puri,3,Okay
+S17,Thursday,Lunch,Sambar Rice,4,Good
+S18,Thursday,Dinner,Chapati,3,Normal
+S19,Friday,Breakfast,Bread Omelette,5,Awesome
+S20,Friday,Lunch,Fried Rice,2,Oily
+S21,Friday,Dinner,Chicken Curry,5,Excellent
+S22,Saturday,Breakfast,Paratha,4,Tasty
+S23,Saturday,Lunch,Kadhi,3,Average
+S24,Saturday,Dinner,Paneer Butter Masala,5,Very good
+S25,Sunday,Breakfast,Upma,2,Not good
+S26,Sunday,Lunch,Biryani,5,Delicious
+S27,Sunday,Dinner,Dal Fry,3,Okay
+S28,Monday,Breakfast,Idli,5,Soft
+S29,Monday,Lunch,Dal Tadka,4,Good
+S30,Monday,Dinner,Aloo Soya,2,Too oily
+S31,Tuesday,Breakfast,Poha,4,Nice
+S32,Tuesday,Lunch,Chole,3,Okay
+S33,Tuesday,Dinner,Aloo Matar,1,Bad
+S34,Wednesday,Breakfast,Dosa,5,Perfect
+S35,Wednesday,Lunch,Rajma,4,Good
+S36,Wednesday,Dinner,Paneer Curry,3,Normal
+S37,Thursday,Breakfast,Puri,2,Oily
+S38,Thursday,Lunch,Sambar Rice,5,Excellent
+S39,Thursday,Dinner,Chapati,4,Soft
+S40,Friday,Breakfast,Bread Omelette,3,Okay
+S41,Friday,Lunch,Fried Rice,2,Bad
+S42,Friday,Dinner,Chicken Curry,5,Super
+S43,Saturday,Breakfast,Paratha,4,Good
+S44,Saturday,Lunch,Kadhi,3,Normal
+S45,Saturday,Dinner,Paneer Butter Masala,5,Excellent
+S46,Sunday,Breakfast,Upma,2,Bland
+S47,Sunday,Lunch,Biryani,5,Awesome
+S48,Sunday,Dinner,Dal Fry,3,Okay
+S49,Monday,Breakfast,Idli,4,Good
+S50,Monday,Lunch,Dal Tadka,5,Excellent
+S51,Monday,Dinner,Aloo Soya,2,Bad
+S52,Tuesday,Breakfast,Poha,4,Nice
+S53,Tuesday,Lunch,Chole,3,Average
+S54,Tuesday,Dinner,Aloo Matar,2,Spicy
+S55,Wednesday,Breakfast,Dosa,5,Perfect
+S56,Wednesday,Lunch,Rajma,4,Good
+S57,Wednesday,Dinner,Paneer Curry,5,Great
+S58,Thursday,Breakfast,Puri,3,Okay
+S59,Thursday,Lunch,Sambar Rice,4,Good
+S60,Thursday,Dinner,Chapati,3,Normal
+S61,Friday,Breakfast,Bread Omelette,5,Excellent
+S62,Friday,Lunch,Fried Rice,2,Oily
+S63,Friday,Dinner,Chicken Curry,5,Super
+S64,Saturday,Breakfast,Paratha,4,Tasty
+S65,Saturday,Lunch,Kadhi,3,Average
+S66,Saturday,Dinner,Paneer Butter Masala,5,Excellent
+S67,Sunday,Breakfast,Upma,2,Bad
+S68,Sunday,Lunch,Biryani,5,Delicious
+S69,Sunday,Dinner,Dal Fry,3,Okay
+S70,Monday,Breakfast,Idli,4,Good
+S71,Monday,Lunch,Dal Tadka,5,Excellent
+S72,Monday,Dinner,Aloo Soya,2,Oily
+S73,Tuesday,Breakfast,Poha,4,Nice
+S74,Tuesday,Lunch,Chole,3,Okay
+S75,Tuesday,Dinner,Aloo Matar,2,Bad
+S76,Wednesday,Breakfast,Dosa,5,Perfect
+S77,Wednesday,Lunch,Rajma,4,Good
+S78,Wednesday,Dinner,Paneer Curry,5,Super
+S79,Thursday,Breakfast,Puri,3,Okay
+S80,Thursday,Lunch,Sambar Rice,4,Good
+S81,Thursday,Dinner,Chapati,3,Normal
+S82,Friday,Breakfast,Bread Omelette,5,Excellent
+S83,Friday,Lunch,Fried Rice,2,Oily
+S84,Friday,Dinner,Chicken Curry,5,Super
+S85,Saturday,Breakfast,Paratha,4,Tasty
+S86,Saturday,Lunch,Kadhi,3,Average
+S87,Saturday,Dinner,Paneer Butter Masala,5,Excellent
+S88,Sunday,Breakfast,Upma,2,Bad
+S89,Sunday,Lunch,Biryani,5,Delicious
+S90,Sunday,Dinner,Dal Fry,3,Okay
+S91,Monday,Breakfast,Idli,4,Good
+S92,Monday,Lunch,Dal Tadka,5,Excellent
+S93,Monday,Dinner,Aloo Soya,2,Oily
+S94,Tuesday,Breakfast,Poha,4,Nice
+S95,Tuesday,Lunch,Chole,3,Okay
+S96,Tuesday,Dinner,Aloo Matar,2,Bad
+S97,Wednesday,Breakfast,Dosa,5,Perfect
+S98,Wednesday,Lunch,Rajma,4,Good
+S99,Wednesday,Dinner,Paneer Curry,5,Super
+S100,Thursday,Breakfast,Puri,3,Okay
+S101,Thursday,Lunch,Sambar Rice,4,Good
+S102,Thursday,Dinner,Chapati,3,Normal
+S103,Friday,Breakfast,Bread Omelette,5,Excellent
+S104,Friday,Lunch,Fried Rice,2,Oily
+S105,Friday,Dinner,Chicken Curry,5,Super
+S106,Saturday,Breakfast,Paratha,4,Tasty
+S107,Saturday,Lunch,Kadhi,3,Average
+S108,Saturday,Dinner,Paneer Butter Masala,5,Excellent
+S109,Sunday,Breakfast,Upma,2,Bad
+S110,Sunday,Lunch,Biryani,5,Delicious
+S111,Sunday,Dinner,Dal Fry,3,Okay
+S112,Monday,Breakfast,Idli,4,Good
+S113,Monday,Lunch,Dal Tadka,5,Excellent
+S114,Monday,Dinner,Aloo Soya,2,Oily
+S115,Tuesday,Breakfast,Poha,4,Nice
+S116,Tuesday,Lunch,Chole,3,Okay
+S117,Tuesday,Dinner,Aloo Matar,2,Bad
+S118,Wednesday,Breakfast,Dosa,5,Perfect
+S119,Wednesday,Lunch,Rajma,4,Good
+S120,Wednesday,Dinner,Paneer Curry,5,Super
+S121,Thursday,Breakfast,Puri,3,Okay
+S122,Thursday,Lunch,Sambar Rice,4,Good
+S123,Thursday,Dinner,Chapati,3,Normal
+S124,Friday,Breakfast,Bread Omelette,5,Excellent
+S125,Friday,Lunch,Fried Rice,2,Oily
+S126,Friday,Dinner,Chicken Curry,5,Super
+S127,Saturday,Breakfast,Paratha,4,Tasty
+S128,Saturday,Lunch,Kadhi,3,Average
+S129,Saturday,Dinner,Paneer Butter Masala,5,Excellent
+S130,Sunday,Breakfast,Upma,2,Bad
+S131,Sunday,Lunch,Biryani,5,Delicious
+S132,Sunday,Dinner,Dal Fry,3,Okay
+S133,Monday,Breakfast,Idli,4,Good
+S134,Monday,Lunch,Dal Tadka,5,Excellent
+S135,Monday,Dinner,Aloo Soya,2,Oily
+S136,Tuesday,Breakfast,Poha,4,Nice
+S137,Tuesday,Lunch,Chole,3,Okay
+S138,Tuesday,Dinner,Aloo Matar,2,Bad
+S139,Wednesday,Breakfast,Dosa,5,Perfect
+S140,Wednesday,Lunch,Rajma,4,Good
+S141,Wednesday,Dinner,Paneer Curry,5,Super
+S142,Thursday,Breakfast,Puri,3,Okay
+S143,Thursday,Lunch,Sambar Rice,4,Good
+S144,Thursday,Dinner,Chapati,3,Normal
+S145,Friday,Breakfast,Bread Omelette,5,Excellent
+S146,Friday,Lunch,Fried Rice,2,Oily
+S147,Friday,Dinner,Chicken Curry,5,Super
+S148,Saturday,Breakfast,Paratha,4,Tasty
+S149,Saturday,Lunch,Kadhi,3,Average
+S150,Thursday,Breakfast,Aloo Paratha,2,oily
+S151,Friday,Breakfast,Chutney,3,salty
+S152,Thursday,Breakfast,Curd,1,sour
+S153,Sunday,Breakfast,Omelette,5,Very nice

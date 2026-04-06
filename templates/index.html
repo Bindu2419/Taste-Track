@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Food Feedback</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    margin: 0;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+/* Logout button */
+.logout-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #ff9aa2;
+    color: white;
+    cursor: pointer;
+}
+.logout-btn:hover {
+    background: #ff7b89;
+}
+
+/* Main container */
+.container {
+    max-width: 750px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #555;
+    margin: 0;
+}
+
+label {
+    font-weight: 600;
+    color: #666;
+}
+
+select, input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: #f9f9ff;
+}
+
+h3 {
+    padding: 8px;
+    border-left: 5px solid #ffb6b9;
+    background: #fff0f3;
+    border-radius: 5px;
+    color: #555;
+}
+
+input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.dish-card {
+    background: #f3f7ff;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+    border: 1px solid #e0e7ff;
+    transition: 0.3s;
+}
+
+.dish-card:hover {
+    background: #e8f0ff;
+    transform: translateY(-2px);
+}
+
+button.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #ffb6b9, #a6c1ee);
+    color: #333;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.submit-btn:hover {
+    opacity: 0.9;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>🍽 Taste Track</h2>
+    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+</div>
+
+<div class="container">
+
+<label>Select Day:</label>
+<select id="day" onchange="loadMenu()">
+    <option value="">--Select--</option>
+    <option>Monday</option>
+    <option>Tuesday</option>
+    <option>Wednesday</option>
+    <option>Thursday</option>
+    <option>Friday</option>
+    <option>Saturday</option>
+    <option>Sunday</option>
+</select>
+
+<div id="menu"></div>
+
+<h3>Rate Selected Dishes</h3>
+<div id="dishForms"></div>
+
+<button class="submit-btn" onclick="submitData()">Submit Feedback</button>
+
+<script>
+
+// 🔐 LOGOUT FUNCTION (WORKING)
+function logout(){
+    fetch("/logout")   // call backend logout
+    .then(() => {
+        window.location.href = "/"; // redirect to login page
+    });
+}
+
+// Optional user (you can later connect with session)
+let currentUser = "Student";
+
+// MENU DATA (same as yours)
+const messMenu = {
+    Monday: {
+        Breakfast: ["Idli", "Sambar", "Chutney"],
+        Lunch: ["Dal Tadka", "Kofta Curry", "Rice", "Roti"],
+        Snacks: ["Vada Pav", "Tea"],
+        Dinner: ["Aloo Soya Gravy", "Egg Curry", "Roti"]
+    },
+    Tuesday: {
+        Breakfast: ["Poha", "Upma", "Tea"],
+        Lunch: ["Chole", "Jeera Rice", "Roti"],
+        Snacks: ["Samosa", "Tea"],
+        Dinner: ["Aloo Matar", "Dal Fry", "Roti"]
+    },
+    Wednesday: {
+        Breakfast: ["Pav Bhaji", "Tea"],
+        Lunch: ["Sambar", "Rice", "Papad"],
+        Snacks: ["Dahi Vada", "Tea"],
+        Dinner: ["Paneer Masala", "Dal Fry", "Roti"]
+    },
+    Thursday: {
+        Breakfast: ["Aloo Paratha", "Curd", "Pickle"],
+        Lunch: ["Rajma", "Rice", "Roti"],
+        Snacks: ["Bread Pakora", "Tea"],
+        Dinner: ["Mix Veg Curry", "Dal Tadka", "Roti"]
+    },
+    Friday: {
+        Breakfast: ["Masala Dosa", "Sambar", "Chutney"],
+        Lunch: ["Kadhi Pakora", "Rice", "Roti"],
+        Snacks: ["Maggi", "Tea"],
+        Dinner: ["Chicken Curry / Paneer Curry", "Roti"]
+    },
+    Saturday: {
+        Breakfast: ["Puri Bhaji", "Tea"],
+        Lunch: ["Veg Biryani", "Raita"],
+        Snacks: ["French Fries", "Cold Drink"],
+        Dinner: ["Dal Makhani", "Jeera Rice", "Roti"]
+    },
+    Sunday: {
+        Breakfast: ["Bread Butter", "Omelette", "Milk"],
+        Lunch: ["Special Chicken Biryani / Veg Biryani", "Salad"],
+        Snacks: ["Cake", "Tea"],
+        Dinner: ["Light Khichdi", "Curd"]
+    }
+};
+
+// LOAD MENU
+function loadMenu() {
+    let day = document.getElementById("day").value;
+    let menuDiv = document.getElementById("menu");
+    let formDiv = document.getElementById("dishForms");
+
+    formDiv.innerHTML = "";
+
+    if(day === "") {
+        menuDiv.innerHTML = "";
+        return;
+    }
+
+    let menu = messMenu[day];
+    let html = "";
+
+    for(let meal in menu){
+        html += `<h3>${meal}</h3>`;
+        menu[meal].forEach(item => {
+            html += `
+            <label>
+                <input type="checkbox" value="${item}" data-meal="${meal}" onchange="createForms()">
+                ${item}
+            </label><br>`;
+        });
+    }
+
+    menuDiv.innerHTML = html;
+}
+
+// CREATE FORMS
+function createForms() {
+    let selected = document.querySelectorAll('input[type="checkbox"]:checked');
+    let formDiv = document.getElementById("dishForms");
+
+    let html = "";
+
+    selected.forEach((dish, index) => {
+        html += `
+        <div class="dish-card">
+            <b>${dish.value}</b> (${dish.getAttribute("data-meal")})<br><br>
+
+            Rating:
+            <select id="rating_${index}">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+
+            Comment:
+            <input type="text" id="comment_${index}" placeholder="Enter comment">
+
+            <input type="hidden" id="dish_${index}" value="${dish.value}">
+            <input type="hidden" id="meal_${index}" value="${dish.getAttribute("data-meal")}">
+        </div>
+        `;
+    });
+
+    formDiv.innerHTML = html;
+}
+
+// SUBMIT
+function submitData() {
+    let day = document.getElementById("day").value;
+    let selected = document.querySelectorAll('input[type="checkbox"]:checked');
+
+    if(day === ""){
+        alert("Please select a day!");
+        return;
+    }
+
+    if(selected.length === 0){
+        alert("Please select at least one dish!");
+        return;
+    }
+
+    selected.forEach((dish, index) => {
+        let data = {
+            user_id: currentUser,
+            day: day,
+            meal: document.getElementById(`meal_${index}`).value,
+            dish: document.getElementById(`dish_${index}`).value,
+            rating: document.getElementById(`rating_${index}`).value,
+            comment: document.getElementById(`comment_${index}`).value
+        };
+
+        fetch("/submit", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+    });
+
+    alert("Feedback submitted successfully!");
+}
+
+</script>
+
+</div>
+</body>
+</html>

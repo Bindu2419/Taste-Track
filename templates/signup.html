@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.box {
+    background: #ffffff;
+    padding: 35px;
+    width: 320px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Heading */
+h2 {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+input, select {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Focus effect */
+input:focus, select:focus {
+    border-color: #a6c1ee;
+    box-shadow: 0 0 5px rgba(166,193,238,0.5);
+}
+
+/* Button */
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb6b9, #a6c1ee);
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* Link */
+p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+a {
+    color: #a06cd5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>🌸 Signup</h2>
+
+<input id="username" placeholder="Username"><br>
+<input id="password" type="password" placeholder="Password"><br>
+
+<select id="role">
+    <option value="student">Student</option>
+    <option value="admin">Admin</option>
+</select><br>
+
+<button onclick="signup()">Create Account</button>
+
+<p>Already have an account? <a href="/login">Login</a></p>
+</div>
+
+<script>
+function signup(){
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let role = document.getElementById("role").value;
+
+    fetch("/signup", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            username: username,
+            password: password,
+            role: role
+        })
+    })
+    .then(res => res.json())
+    .then(res => {
+        alert(res.message || res.error);
+        window.location.href = "/login";
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Backend not connected");
+    });
+}
+</script>
+
+</body>
+</html>
