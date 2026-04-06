@@ -29,7 +29,6 @@ It allows users to rate meals and provides insights for improvement.
 3. Open browser and go to `http://127.0.0.1:5000/`
 
 ## 📁 Project Structure
-## 📁 Project Structure
 app.py  
 templates/  
 feedback.csv  
